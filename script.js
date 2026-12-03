@@ -5,6 +5,9 @@ const passwordInput = document.getElementById("password");
 const togglePassword = document.getElementById("togglePassword");
 const forgotPassword = document.getElementById("forgotPassword");
 const notice = document.getElementById("notice");
+const loginButton = loginForm.querySelector('button[type="submit"]');
+const originalLoginButtonMarkup = loginButton.innerHTML;
+let apiAvailable = false;
 
 function setLoginError(message) {
   loginError.textContent = message;
@@ -25,6 +28,7 @@ async function apiRequest(action, options = {}) {
     credentials: "same-origin",
     headers
   };
+  if (options.signal) request.signal = options.signal;
   if (options.body) {
     headers["Content-Type"] = "application/json";
     request.body = JSON.stringify(options.body);
@@ -34,15 +38,17 @@ async function apiRequest(action, options = {}) {
   try {
     response = await fetch(`api.php?action=${encodeURIComponent(action)}`, request);
   } catch (error) {
-    throw new Error("Cannot reach the server. Open the site through XAMPP at http://localhost/BoardingHouse/");
+    if (error.name === "AbortError") throw error;
+    throw new Error("The PHP sign-in service is unavailable. GitHub Pages only hosts static files and cannot run the PHP/MySQL management portal. The public website is still available.");
   }
 
   let result;
   try {
-    result = await response.json();
+    result = JSON.parse(await response.text());
   } catch (error) {
-    throw new Error("The server returned an invalid response.");
+    throw new Error("The PHP sign-in service did not return JSON. GitHub Pages only hosts static files and cannot run the PHP/MySQL management portal. The public website is still available.");
   }
+  apiAvailable = true;
   if (!response.ok) {
     throw new Error(result.error || "The request could not be completed.");
   }
@@ -61,8 +67,7 @@ forgotPassword.addEventListener("click", () => {
 
 loginForm.addEventListener("submit", async event => {
   event.preventDefault();
-  const button = event.currentTarget.querySelector('button[type="submit"]');
-  const originalMarkup = button.innerHTML;
+  const button = loginButton;
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 8000);
 
@@ -71,26 +76,14 @@ loginForm.addEventListener("submit", async event => {
   setLoginError("");
 
   try {
-    const response = await fetch("api.php?action=login", {
+    const result = await apiRequest("login", {
       method: "POST",
-      credentials: "same-origin",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json"
-      },
       signal: controller.signal,
-      body: JSON.stringify({
+      body: {
         email: emailInput.value.trim(),
         password: passwordInput.value
-      })
+      }
     });
-    let result;
-    try {
-      result = await response.json();
-    } catch (error) {
-      throw new Error("The server returned an invalid response.");
-    }
-    if (!response.ok) throw new Error(result.error || "Sign-in failed.");
     window.location.href = "app.html";
   } catch (error) {
     if (error.name === "AbortError") {
@@ -100,13 +93,15 @@ loginForm.addEventListener("submit", async event => {
     }
   } finally {
     window.clearTimeout(timeout);
-    button.innerHTML = originalMarkup;
+    button.innerHTML = originalLoginButtonMarkup;
     button.disabled = false;
   }
 });
 
 apiRequest("session").then(result => {
+  loginButton.disabled = false;
   if (result.authenticated) window.location.href = "app.html";
 }).catch(error => {
   setLoginError(error.message);
+  loginButton.disabled = !apiAvailable;
 });
