@@ -43,9 +43,14 @@ async function apiRequest(action, options = {}) {
   }
 
   let result;
+  let responseBody;
   try {
-    result = JSON.parse(await response.text());
+    responseBody = await response.text();
+    result = JSON.parse(responseBody);
   } catch (error) {
+    if (typeof responseBody === "string" && /^\s*<\?php\b/i.test(responseBody)) {
+      throw new Error("This server is showing the PHP source instead of running it. Sign-in requires PHP and MySQL. Do not leave PHP files publicly served as text; move the portal to a PHP-enabled host.");
+    }
     throw new Error("The PHP sign-in service did not return JSON. GitHub Pages only hosts static files and cannot run the PHP/MySQL management portal. The public website is still available.");
   }
   apiAvailable = true;
