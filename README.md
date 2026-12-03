@@ -12,7 +12,7 @@
 
    Follow the prompts for the manager name, email, and password. Password input is visible in the Windows terminal.
 4. Visit [http://localhost/BoardingHouse/](http://localhost/BoardingHouse/) for the public website.
-   Managers and tenants can sign in through [http://localhost/BoardingHouse/app.html](http://localhost/BoardingHouse/app.html).
+   Managers and tenants can sign in through [http://localhost/BoardingHouse/login.html](http://localhost/BoardingHouse/login.html).
 
 Do not open `index.html` directly as a file; PHP API requests need Apache.
 
@@ -27,6 +27,12 @@ Do not open `index.html` directly as a file; PHP API requests need Apache.
 - `BOARDING_HOUSE_DB_PASSWORD`
 
 The application requires PHP's PDO MySQL extension. Sign-in, dashboard data, room availability, tenants, rent payments, and maintenance records are served by `api.php`; tenants and rooms are saved in MySQL. Adding a tenant also creates their first rent-due record.
+
+## GitHub Pages
+
+The GitHub Pages workflow publishes only the public static website (`index.html`, its stylesheet, and the login screen assets). Configure the repository's Pages source to **GitHub Actions**; pushes to `main` and manual workflow runs deploy the public site.
+
+GitHub Pages cannot run PHP or MySQL. The public landing page works there, but signing in and using the manager or resident portal requires this project's PHP/MySQL backend on a PHP-capable host. The Pages deployment intentionally excludes the application and server files.
 
 ## Tenant portal
 
