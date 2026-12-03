@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4faff">
+  <title>Sign in | TCC Boarding House</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="login-screen" id="loginScreen">
+    <div class="login-art">
+      <div class="brand">
+        <span class="brand-mark">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+            <path d="M9 10h6"/>
+          </svg>
+        </span>
+        <span>TCC Boarding House</span>
+      </div>
+      <div class="art-copy">
+        <span class="eyebrow">A better way to manage</span>
+        <h1>Make room<br>for what matters.</h1>
+        <p>Your home, your people, and all the little details — together in one thoughtfully simple place.</p>
+      </div>
+      <div class="quote">A little more organized. A lot more at home.</div>
+    </div>
+    <div class="login-panel">
+      <form class="login-card" id="loginForm">
+        <h2>Welcome back</h2>
+        <p class="intro">Sign in to your boarding house workspace.</p>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" type="email" placeholder="you@example.com" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" class="show-password" id="togglePassword" aria-label="Show password">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="login-options">
+          <label class="check-label"><input type="checkbox" checked> Remember me</label>
+          <button type="button" class="text-button" id="forgotPassword">Forgot password?</button>
+        </div>
+        <p class="login-error hidden" id="loginError" role="alert"></p>
+        <button class="primary-button login-submit" type="submit">
+          Sign in
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <p class="tenant-login-note">Residents can sign in after accepting an invitation from their house manager.</p>
+        <a class="back-to-landing" href="index.html"><span aria-hidden="true">&larr;</span> Back to landing page</a>
+        <div class="demo-hint"><strong>First time setup</strong> Import <code>database.sql</code>, create a manager with <code>php create-admin.php</code>, then open this site through XAMPP.</div>
+      </form>
+    </div>
+  </section>
+
+  <div class="notice hidden" id="notice" role="status"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>

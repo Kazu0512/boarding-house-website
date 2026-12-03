@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17324d">
+  <title>TCC Boarding House | Comfortable Student Accommodation</title>
+  <meta name="description" content="Comfortable and affordable boarding house accommodation. Ask about room availability, rates, and facilities.">
+  <link rel="stylesheet" href="public.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><path d="M9 10h6"/></svg>
+        </span>
+        <span>TCC <strong>BOARDING HOUSE</strong></span>
+      </a>
+      <button class="menu-button" id="menuButton" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#facilities">Facilities</a>
+        <a href="#contact">Contact</a>
+        <a class="nav-login" href="login.html">Sign in</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <p class="eyebrow">A comfortable place to stay</p>
+        <h1>Feel at home,<br>wherever life takes you.</h1>
+        <p class="hero-copy">Affordable and welcoming boarding house accommodation. Ask us about available rooms and monthly rates.</p>
+        <a class="button" href="#contact">Ask about a room</a>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="wrap split-heading">
+        <div>
+          <p class="eyebrow dark">About TCC</p>
+          <h2>Welcome to TCC Boarding House</h2>
+        </div>
+        <p>Our boarding house provides a safe, clean, and welcoming environment for students and working residents. Convenient living, friendly support, and practical amenities make it easy to feel at home.</p>
+      </div>
+    </section>
+
+    <section id="rooms" class="section soft">
+      <div class="wrap">
+        <p class="eyebrow dark">Choose your space</p>
+        <h2>Rooms & Monthly Rates</h2>
+        <p class="section-copy">Comfortable room options for individual residents and shared living. Contact us to confirm current availability.</p>
+        <div class="room-grid">
+          <article class="room-card">
+            <div class="room-photo photo-one"><span>Single room</span></div>
+            <div class="room-body"><h3>Single Room</h3><p>For residents who prefer a private, quiet personal space.</p><div class="price">Monthly rate available upon inquiry</div></div>
+          </article>
+          <article class="room-card">
+            <div class="room-photo photo-two"><span>Shared room</span></div>
+            <div class="room-body"><h3>Shared Room</h3><p>A practical option for residents who are comfortable sharing their space.</p><div class="price">Per-person rate available upon inquiry</div></div>
+          </article>
+          <article class="room-card">
+            <div class="room-photo photo-three"><span>Suite</span></div>
+            <div class="room-body"><h3>Suite</h3><p>A room option with additional space and selected amenities.</p><div class="price">Monthly rate available upon inquiry</div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="facilities" class="section">
+      <div class="wrap">
+        <p class="eyebrow dark">Made for everyday living</p>
+        <h2>Facilities & Amenities</h2>
+        <p class="section-copy">Practical features designed to keep daily life comfortable and convenient.</p>
+        <div class="feature-grid">
+          <div class="feature"><span>01</span><strong>Reliable Wi-Fi</strong><p>Stay connected for school or work.</p></div>
+          <div class="feature"><span>02</span><strong>Water supply</strong><p>Essential utilities for everyday needs.</p></div>
+          <div class="feature"><span>03</span><strong>Shared kitchen</strong><p>A convenient space for preparing meals.</p></div>
+          <div class="feature"><span>04</span><strong>Laundry area</strong><p>Keep your weekly routine simple.</p></div>
+          <div class="feature"><span>05</span><strong>Secure premises</strong><p>Carefully managed and resident-focused.</p></div>
+          <div class="feature"><span>06</span><strong>Common areas</strong><p>Comfortable spaces to relax and study.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow">Your new home starts here</p>
+          <h2>Interested in staying with us?</h2>
+          <p>Contact us to ask about room availability, viewing schedules, requirements, and exact rates.</p>
+        </div>
+        <div class="contact-card">
+          <h3>Contact TCC Boarding House</h3>
+          <dl>
+            <div><dt>Phone</dt><dd>09384109007</dd></div>
+            <div><dt>Facebook</dt><dd><a href="https://www.facebook.com/" target="_blank" rel="noopener">https://www.facebook.com/eesooo.05/</a></dd></div>
+            <div><dt>Address</dt><dd>Poblacion,Tagoloan Mis Or</dd></div>
+            <div><dt>Viewing</dt><dd>Mon-Fri/8am-5pm</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>© 2026 TCC Boarding House. All rights reserved.</p>
+      <a href="login.html">Manager and resident sign in</a>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById("menuButton");
+    const navLinks = document.getElementById("navLinks");
+    menuButton.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(open));
+    });
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.matches("a")) {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      }
+    });
+  </script>
+</body>
+</html>

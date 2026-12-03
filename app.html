@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4faff">
+  <title>TCC Boarding House | Boarding House Management</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell hidden" id="appShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-mark"><svg class="icon" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><path d="M9 10h6"/></svg></span>
+        <span>TCC Boarding House</span>
+      </div>
+      <div class="side-label">Workspace</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-page="Dashboard"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg> Dashboard</button>
+        <button class="nav-item" data-page="Rooms"><svg class="icon" viewBox="0 0 24 24"><path d="M3 21V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v16M3 12h18M7 8h.01M7 16h.01M17 8h.01M17 16h.01M9 21v-5h6v5"/></svg> Rooms <span class="nav-count" data-nav-count="rooms"></span></button>
+        <button class="nav-item" data-page="Tenants"><svg class="icon" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg> Tenants <span class="nav-count" data-nav-count="tenants"></span></button>
+        <button class="nav-item" data-page="Payments"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h3"/></svg> Payments</button>
+        <button class="nav-item" data-page="Maintenance"><svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3z"/></svg> Maintenance <span class="nav-count" data-nav-count="maintenance"></span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><strong>Need a hand?</strong><p>Our friendly support team is here to help you settle in.</p><a class="support-link" href="index.html#contact" target="_blank" rel="noopener">Contact support →</a></div>
+      </div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuButton" aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <div class="breadcrumb">TCC Boarding House <span style="padding:0 7px;color:#c4c9c4">/</span> <strong id="breadcrumbPage">Dashboard</strong></div>
+        <div class="top-actions">
+          <span class="date-label" id="todayLabel"></span>
+          <div class="manager-notification-area" id="managerNotificationArea">
+            <button class="icon-button" id="notificationButton" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="managerNotificationMenu"><svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i class="notification-dot hidden" id="managerNotificationDot" aria-hidden="true"></i></button>
+            <div class="manager-notification-menu hidden" id="managerNotificationMenu" role="dialog" aria-label="Manager notifications">
+              <div class="manager-notification-head">
+                <div><strong>Notifications</strong><span id="managerNotificationSummary">Loading updates…</span></div>
+                <button class="tenant-notification-close" id="managerNotificationClose" type="button" aria-label="Close notifications">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                </button>
+              </div>
+              <div class="manager-notification-list" id="managerNotificationList"></div>
+            </div>
+          </div>
+          <div class="profile-area" id="profileArea">
+            <button class="topbar-profile" id="profileMenuButton" type="button" aria-label="Open profile menu" aria-expanded="false" aria-controls="profileMenu">
+              <span class="avatar profile-avatar" data-profile-avatar>
+                <span data-user-initials>--</span>
+                <img class="profile-avatar-image hidden" data-profile-image alt="">
+              </span>
+            </button>
+            <div class="profile-menu hidden" id="profileMenu">
+              <div class="profile-menu-heading"><strong id="profileName">House manager</strong><span id="profileRole">Administrator</span></div>
+              <button type="button" class="profile-menu-item" data-profile-page="Settings">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg>
+                Account, Privacy &amp; Security
+              </button>
+              <a class="profile-menu-item" href="index.html#contact" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.7 1.2c-.8 1.1-2.3 1.3-2.3 2.8M12 17h.01"/></svg>
+                Help &amp; support
+              </a>
+              <div class="profile-menu-divider" aria-hidden="true"></div>
+              <div class="profile-theme">
+                <span>Theme</span>
+                <div class="theme-options" role="group" aria-label="Color theme">
+                  <button type="button" class="theme-option" data-theme-choice="system" aria-label="Use system theme" title="System" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg></button>
+                  <button type="button" class="theme-option" data-theme-choice="light" aria-label="Use light theme" title="Light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+                  <button type="button" class="theme-option" data-theme-choice="dark" aria-label="Use dark theme" title="Dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg></button>
+                </div>
+              </div>
+              <div class="profile-menu-divider" aria-hidden="true"></div>
+              <button type="button" class="profile-menu-item" id="logoutButton">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
+                Log out
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="content" id="pageContent"></div>
+    </main>
+  </div>
+  <div class="tenant-shell hidden" id="tenantShell">
+    <header class="topbar tenant-topbar">
+      <button class="icon-button mobile-menu tenant-menu-button" id="tenantMenuButton" type="button" aria-label="Open resident menu" aria-expanded="false" aria-controls="tenantSidebar">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="brand tenant-brand" aria-label="TCC Boarding House Tenant Portal">
+        <span class="brand-mark"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/><path d="M9 10h6"/></svg></span>
+        <span class="tenant-brand-name">TCC Boarding House <small>Tenant Portal</small></span>
+      </div>
+      <div class="breadcrumb tenant-header-breadcrumb" aria-label="Breadcrumb">TCC Boarding House <span>/</span> <strong id="tenantBreadcrumbPage">Dashboard</strong></div>
+      <div class="top-actions tenant-top-actions">
+        <span class="date-label" id="tenantTodayLabel"></span>
+        <div class="tenant-notification-area" id="tenantNotificationArea">
+          <button class="icon-button" id="tenantNotificationButton" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="tenantNotificationMenu">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            <i class="notification-dot hidden" id="tenantNotificationDot" aria-hidden="true"></i>
+          </button>
+          <div class="tenant-notification-menu hidden" id="tenantNotificationMenu" role="dialog" aria-label="Notifications">
+            <div class="tenant-notification-head">
+              <div><strong>Notifications</strong><span id="tenantNotificationSummary">Loading your updates…</span></div>
+              <button class="tenant-notification-close" id="tenantNotificationClose" type="button" aria-label="Close notifications">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+              </button>
+            </div>
+            <div class="tenant-notification-list" id="tenantNotificationList"></div>
+          </div>
+        </div>
+        <div class="profile-area" id="tenantProfileArea">
+          <button class="topbar-profile" id="tenantProfileMenuButton" type="button" aria-label="Open profile menu" aria-expanded="false" aria-controls="tenantProfileMenu">
+            <span class="avatar profile-avatar" data-profile-avatar>
+              <span id="tenantAvatarInitials">--</span>
+              <img class="profile-avatar-image hidden" data-profile-image alt="">
+            </span>
+          </button>
+          <div class="profile-menu hidden" id="tenantProfileMenu">
+            <div class="profile-menu-heading"><strong id="tenantHeaderName"></strong><span>Tenant</span></div>
+            <button type="button" class="profile-menu-item" data-tenant-profile-page="Settings">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.5.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.5-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.8l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.5-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.5.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.8Z"/></svg>
+              Account, Privacy &amp; Security
+            </button>
+            <a class="profile-menu-item" href="index.html#contact" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.7 1.2c-.8 1.1-2.3 1.3-2.3 2.8M12 17h.01"/></svg>
+              Help &amp; support
+            </a>
+            <div class="profile-menu-divider" aria-hidden="true"></div>
+            <div class="profile-theme">
+              <span>Theme</span>
+              <div class="theme-options" role="group" aria-label="Color theme">
+                <button type="button" class="theme-option" data-theme-choice="system" aria-label="Use system theme" title="System" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg></button>
+                <button type="button" class="theme-option" data-theme-choice="light" aria-label="Use light theme" title="Light" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button>
+                <button type="button" class="theme-option" data-theme-choice="dark" aria-label="Use dark theme" title="Dark" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg></button>
+              </div>
+            </div>
+            <div class="profile-menu-divider" aria-hidden="true"></div>
+            <button type="button" class="profile-menu-item" id="tenantLogoutButton">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
+              Log out
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="tenant-workspace">
+      <button class="tenant-menu-backdrop hidden" id="tenantMenuBackdrop" type="button" aria-label="Close resident menu"></button>
+      <aside class="tenant-sidebar" id="tenantSidebar">
+        <div class="tenant-side-label">Tenant Portal</div>
+        <nav class="tenant-nav" aria-label="Resident navigation">
+          <button type="button" class="tenant-nav-item active" data-tenant-page="Dashboard" aria-current="page"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>Dashboard</button>
+          <button type="button" class="tenant-nav-item" data-tenant-page="Rent & payment history"><svg class="icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h3"/></svg>Rent &amp; payment history</button>
+          <button type="button" class="tenant-nav-item" data-tenant-page="Report a maintenance issue"><svg class="icon" viewBox="0 0 24 24"><path d="M14.7 6.3a5 5 0 0 0-6.4 6.4L3 18l3 3 5.3-5.3a5 5 0 0 0 6.4-6.4L14 13l-3-3z"/></svg>Report a maintenance issue</button>
+          <button type="button" class="tenant-nav-item" data-tenant-page="Your maintenance requests"><svg class="icon" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Your maintenance requests</button>
+        </nav>
+      </aside>
+      <main class="tenant-content" id="tenantContent"></main>
+    </div>
+  </div>
+  <div class="notice hidden" id="notice" role="status"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><h2 id="modalTitle">Add tenant</h2><button class="modal-close" id="closeModal" aria-label="Close dialog">&times;</button></div>
+      <form class="modal-body" id="tenantForm">
+        <div class="modal-grid">
+          <div class="field"><label for="tenantName">Full name</label><input id="tenantName" required placeholder="e.g. Alex Rivera"></div>
+          <div class="field"><label for="tenantEmail">Email address</label><input id="tenantEmail" type="email" required placeholder="alex@example.com"></div>
+          <div class="field"><label for="tenantRoom">Room</label><select id="tenantRoom"><option value="">No room assigned</option></select></div>
+          <div class="field"><label for="tenantRent">Monthly rent</label><input id="tenantRent" type="number" min="0" step="0.01" required placeholder="850"></div>
+        </div>
+        <div class="modal-footer"><button type="button" class="secondary-button" id="cancelModal">Cancel</button><button type="submit" class="primary-button small">Add tenant</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop hidden" id="roomModalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="roomModalTitle">
+      <div class="modal-header"><h2 id="roomModalTitle">Add room</h2><button class="modal-close" id="closeRoomModal" aria-label="Close dialog">&times;</button></div>
+      <form class="modal-body" id="roomForm">
+        <div class="modal-grid">
+          <div class="field"><label for="roomNumber">Room number</label><input id="roomNumber" maxlength="20" required placeholder="e.g. 101"></div>
+          <div class="field"><label for="roomType">Room type</label><select id="roomType" required><option value="Single">Single</option><option value="Double">Double</option><option value="Shared">Shared</option><option value="Suite">Suite</option></select></div>
+          <div class="field"><label for="roomCapacity">Capacity (people)</label><input id="roomCapacity" type="number" min="1" max="50" step="1" value="1" required></div>
+          <div class="field"><label for="roomRent">Monthly rent</label><input id="roomRent" type="number" min="0" max="99999999" step="0.01" required placeholder="850"></div>
+        </div>
+        <p class="form-hint">New rooms are added with Available status.</p>
+        <div class="modal-footer"><button type="button" class="secondary-button" id="cancelRoomModal">Cancel</button><button type="submit" class="primary-button small">Add room</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop hidden" id="inviteModalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="inviteModalTitle">
+      <div class="modal-header"><h2 id="inviteModalTitle">Tenant invitation link</h2><button class="modal-close" id="closeInviteModal" aria-label="Close dialog">&times;</button></div>
+      <div class="modal-body">
+        <p class="form-hint">Share this one-time link with the tenant. It expires in 48 hours and can only be used once.</p>
+        <div class="field"><label for="inviteLinkInput">Invitation link</label><input id="inviteLinkInput" type="url" readonly></div>
+        <p class="form-hint" id="inviteExpires"></p>
+        <div class="modal-footer"><button type="button" class="secondary-button" id="closeInviteLink">Close</button><button type="button" class="primary-button small" id="copyInviteLink">Copy link</button></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
